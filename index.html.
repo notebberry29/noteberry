@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOTEberry — Teman Belajarmu</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+:root {
+  --pink:#f5cbd2;
+  --pink-dark:#d98598;
+  --pink-light:#fff0f2;
+  --green:#a9b99b;
+  --green-dark:#64795b;
+  --green-light:#edf2e8;
+  --cream:#fffaf2;
+  --ink:#4b5146;
+  --muted:#92958b;
+  --white:#fff;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--cream);color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{
+  width:245px;background:var(--green-light);padding:28px 18px;
+  display:flex;flex-direction:column;gap:25px;
+  border-right:1px solid #e2e8dc;
+}
+.logo{font:900 27px 'Nunito',sans-serif;color:var(--green-dark)}
+.logo span{color:var(--pink-dark)}
+.tagline{font-size:12px;color:var(--muted);margin-top:-20px}
+.menu-label{font-size:10px;font-weight:800;letter-spacing:1.5px;color:#9ba692;padding-left:12px}
+nav{display:grid;gap:8px}
+.nav-btn{
+  border:0;background:transparent;color:#727c6c;text-align:left;
+  padding:13px 14px;border-radius:13px;font-weight:700;
+}
+.nav-btn.active,.nav-btn:hover{background:var(--white);color:var(--green-dark)}
+.sidebar-note{
+  margin-top:auto;background:#fff;border-radius:18px;padding:16px;
+  font-size:12px;line-height:1.6;color:#858b7e;
+}
+.sidebar-note strong{color:var(--pink-dark)}
+.main{flex:1;min-width:0;padding:32px 5%;max-width:1250px;margin:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+.date{font-size:13px;color:var(--muted)}
+.profile{background:#fff;border-radius:30px;padding:9px 14px;font-size:13px;font-weight:700}
+.page{display:none}
+.page.active{display:block}
+h1,h2,h3{font-family:'Nunito',sans-serif}
+h1{font-size:30px;margin:0 0 8px}
+h2{font-size:21px;margin:0 0 16px}
+.subtitle{color:var(--muted);font-size:14px;margin:0 0 25px}
+.hero{
+  background:linear-gradient(110deg,#f7d9de,#f4e8df);
+  border-radius:25px;padding:30px;display:flex;align-items:center;
+  justify-content:space-between;gap:15px;margin-bottom:25px;
+}
+.hero h2{font-size:25px;margin:0 0 8px;color:#76535a}
+.hero p{font-size:14px;color:#8a6c70;margin:0;line-height:1.6}
+.hero-art{font-size:65px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:27px}
+.stat,.panel,.feature-card{
+  background:#fff;border:1px solid #f0eee6;border-radius:19px;padding:20px;
+}
+.stat .emoji{font-size:23px}
+.stat strong{display:block;font:900 27px 'Nunito';margin:9px 0 2px}
+.stat small{color:var(--muted)}
+.panel{margin-bottom:20px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
+.panel-head h2{margin:0}
+.small-btn,.primary-btn{
+  border:0;border-radius:12px;padding:10px 15px;font-weight:700;
+  background:var(--green-light);color:var(--green-dark);
+}
+.primary-btn{background:var(--green-dark);color:white}
+input,textarea,select{
+  width:100%;padding:12px 13px;border:1px solid #e8e8df;
+  border-radius:12px;background:#fff;color:var(--ink);outline:none;
+  margin:5px 0 12px;
+}
+input:focus,textarea:focus,select:focus{border-color:var(--green)}
+textarea{min-height:100px;resize:vertical}
+label{font-size:12px;font-weight:700;color:#73796d}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.item{
+  display:flex;align-items:center;gap:12px;padding:13px 0;
+  border-bottom:1px solid #f0f0e9;
+}
+.item:last-child{border:0}
+.item-main{flex:1;min-width:0}
+.item-main strong{display:block;font-size:14px}
+.item-main small{color:var(--muted);font-size:12px}
+.item.done strong{text-decoration:line-through;color:#a5a99e}
+.item input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--green-dark)}
+.delete{
+  border:0;background:var(--pink-light);color:var(--pink-dark);
+  border-radius:9px;padding:7px 10px;
+}
+.empty{color:var(--muted);font-size:13px;padding:15px 0}
+.week-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.day{
+  background:var(--green-light);padding:13px 9px;border-radius:14px;
+  text-align:center;font-size:12px;
+}
+.day strong{display:block;margin-bottom:8px;color:var(--green-dark)}
+.day span{display:block;background:#fff;border-radius:9px;padding:7px;margin:5px 0}
+.note-card{
+  background:var(--pink-light);border-radius:15px;padding:16px;margin:9px 0;
+}
+.note-card h3{font-size:16px;margin:0 0 6px}
+.note-card p{font-size:13px;white-space:pre-wrap;margin:0;color:#77736f}
+.note-card button{margin-top:10px}
+.exam-card{
+  display:flex;justify-content:space-between;gap:12px;
+  background:var(--green-light);padding:16px;border-radius:15px;margin:9px 0;
+}
+.exam-card strong{font-size:14px}
+.exam-card small{display:block;color:var(--muted);margin-top:5px}
+.badge{background:#fff;padding:7px 10px;border-radius:20px;font-size:11px;font-weight:800;height:max-content}
+footer{text-align:center;color:#a1a294;font-size:11px;padding:30px 0}
+.mobile-title{display:none}
+@media(max-width:760px){
+ .app{display:block}
+ .sidebar{width:100%;padding:15px;gap:12px;border-right:0;border-bottom:1px solid #e2e8dc}
+ .logo{font-size:23px}
+ .tagline,.menu-label,.sidebar-note{display:none}
+ nav{display:flex;overflow-x:auto;padding-bottom:3px}
+ .nav-btn{white-space:nowrap;padding:10px 12px;font-size:12px}
+ .main{padding:22px 16px}
+ .topbar{margin-bottom:20px}
+ h1{font-size:25px}
+ .hero{padding:22px}
+ .hero h2{font-size:20px}
+ .hero-art{font-size:45px}
+ .stats{gap:8px}
+ .stat{padding:13px}
+ .stat strong{font-size:22px}
+ .stat small{font-size:10px}
+ .week-grid{grid-template-columns:repeat(2,1fr)}
+ .form-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="logo">NOTE<span>berry</span> 🍓</div>
+  <div class="tagline">little steps, big progress ✿</div>
+  <div class="menu-label">MENU UTAMA</div>
+  <nav>
+    <button class="nav-btn active" data-page="home">🏡 Beranda</button>
+    <button class="nav-btn" data-page="schedule">📅 Jadwal Pelajaran</button>
+    <button class="nav-btn" data-page="tasks">📝 Daftar Tugas</button>
+    <button class="nav-btn" data-page="notes">📖 Catatan Belajar</button>
+    <button class="nav-btn" data-page="exams">⏰ Pengingat Ujian</button>
+  </nav>
+  <div class="sidebar-note">
+    <strong>Little reminder 🌷</strong><br>
+    Tidak harus sempurna setiap hari. Yang penting terus mencoba dan berkembang!
+  </div>
+</aside>
+
+<main class="main">
+<div class="topbar">
+  <div class="date" id="today"></div>
+  <div class="profile">🌷 My Study Space</div>
+</div>
+
+<section class="page active" id="home">
+  <div class="hero">
+    <div>
+      <h2>Hai, pejuang sekolah! 🍓</h2>
+      <p>Selamat datang di NOTEberry.<br>Yuk, atur kegiatan belajar agar lebih terarah!</p>
+    </div>
+    <div class="hero-art">🍓🌼</div>
+  </div>
+  <div class="stats">
+    <div class="stat"><span class="emoji">📚</span><strong id="taskCount">0</strong><small>Total tugas</small></div>
+    <div class="stat"><span class="emoji">✅</span><strong id="doneCount">0</strong><small>Tugas selesai</small></div>
+    <div class="stat"><span class="emoji">🗒️</span><strong id="noteCount">0</strong><small>Catatan tersimpan</small></div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><h2>✨ Kegiatan hari ini</h2><button class="small-btn" onclick="showPage('tasks')">Lihat tugas →</button></div>
+    <div id="homeTasks" class="empty">Belum ada tugas. Yuk, tambahkan kegiatanmu!</div>
+  </div>
+  <div class="panel">
+    <h2>🌱 Tips belajar hari ini</h2>
+    <p style="font-size:14px;line-height:1.7;color:#85877d">Coba belajar selama 25 menit, lalu istirahat sebentar. Buat target kecil agar belajar terasa lebih ringan.</p>
+  </div>
+</section>
+
+<section class="page" id="schedule">
+  <h1>Jadwal Pelajaran 📅</h1>
+  <p class="subtitle">Atur jadwal sekolahmu supaya tidak ada pelajaran yang terlewat.</p>
+  <div class="panel">
+    <h2>Tambah jadwal</h2>
+    <form id="scheduleForm">
+      <div class="form-row">
+        <div><label>Hari</label><select id="scheduleDay"><option>Senin</option><option>Selasa</option><option>Rabu</option><option>Kamis</option><option>Jumat</option><option>Sabtu</option></select></div>
+        <div><label>Jam pelajaran</label><input id="scheduleTime" placeholder="07.00 - 08.30" required></div>
+      </div>
+      <label>Nama mata pelajaran</label><input id="scheduleSubject" placeholder="Contoh: Matematika" required>
+      <button class="primary-btn">＋ Tambah jadwal</button>
+    </form>
+  </div>
+  <div class="panel"><h2>Jadwal mingguan</h2><div id="scheduleList" class="empty">Belum ada jadwal pelajaran.</div></div>
+</section>
+
+<section class="page" id="tasks">
+  <h1>Daftar Tugas 📝</h1>
+  <p class="subtitle">Catat tugas dan tandai jika sudah selesai.</p>
+  <div class="panel">
+    <h2>Tambah tugas baru</h2>
+    <form id="taskForm">
+      <label>Nama tugas</label><input id="taskName" placeholder="Contoh: Mengerjakan latihan matematika" required>
+      <div class="form-row">
+        <div><label>Mata pelajaran</label><input id="taskSubject" placeholder="Matematika"></div>
+        <div><label>Batas pengumpulan</label><input id="taskDate" type="date"></div>
+      </div>
+      <button class="primary-btn">＋ Tambah tugas</button>
+    </form>
+  </div>
+  <div class="panel"><h2>Semua tugas</h2><div id="taskList" class="empty">Belum ada tugas. Kamu bisa menambahkannya di atas!</div></div>
+</section>
+
+<section class="page" id="notes">
+  <h1>Catatan Belajar 📖</h1>
+  <p class="subtitle">Simpan ringkasan materi agar mudah dibaca kembali.</p>
+  <div class="panel">
+    <h2>Buat catatan baru</h2>
+    <form id="noteForm">
+      <label>Judul catatan</label><input id="noteTitle" placeholder="Contoh: Ringkasan Biologi" required>
+      <label>Isi catatan</label><textarea id="noteContent" placeholder="Tulis materi penting di sini..." required></textarea>
+      <button class="primary-btn">＋ Simpan catatan</button>
+    </form>
+  </div>
+  <div class="panel"><h2>Catatan tersimpan</h2><div id="noteList" class="empty">Belum ada catatan.</div></div>
+</section>
+
+<section class="page" id="exams">
+  <h1>Pengingat Ujian ⏰</h1>
+  <p class="subtitle">Catat jadwal ujian supaya kamu bisa mempersiapkan diri lebih awal.</p>
+  <div class="panel">
+    <h2>Tambah pengingat ujian</h2>
+    <form id="examForm">
+      <label>Nama ujian / mata pelajaran</label><input id="examName" placeholder="Contoh: Ujian Ekonomi" required>
+      <label>Tanggal ujian</label><input id="examDate" type="date" required>
+      <button class="primary-btn">＋ Simpan pengingat</button>
+    </form>
+  </div>
+  <div class="panel"><h2>Jadwal ujian mendatang</h2><div id="examList" class="empty">Belum ada pengingat ujian.</div></div>
+</section>
+
+<footer>Made with ♡ by NOTEberry · belajar jadi lebih menyenangkan 🍓</footer>
+</main>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let tasks = JSON.parse(localStorage.getItem('nb_tasks') || '[]');
+let notes = JSON.parse(localStorage.getItem('nb_notes') || '[]');
+let exams = JSON.parse(localStorage.getItem('nb_exams') || '[]');
+let schedules = JSON.parse(localStorage.getItem('nb_schedules') || '[]');
+
+$('today').textContent = new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+function save(){
+ localStorage.setItem('nb_tasks',JSON.stringify(tasks));
+ localStorage.setItem('nb_notes',JSON.stringify(notes));
+ localStorage.setItem('nb_exams',JSON.stringify(exams));
+ localStorage.setItem('nb_schedules',JSON.stringify(schedules));
+}
+function showPage(page){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+ $(page).classList.add('active');
+}
+document.querySelectorAll('.nav-btn').forEach(btn=>btn.addEventListener('click',()=>showPage(btn.dataset.page)));
+
+function renderTasks(){
+ $('taskCount').textContent=tasks.length;
+ $('doneCount').textContent=tasks.filter(t=>t.done).length;
+ const html=tasks.map((t,i)=>`<div class="item ${t.done?'done':''}">
+ <input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${i})">
+ <div class="item-main"><strong>${escapeHTML(t.name)}</strong><small>${escapeHTML(t.subject||'Umum')} · ${t.date?formatDate(t.date):'Tanpa tenggat'}</small></div>
+ <button class="delete" onclick="deleteTask(${i})">Hapus</button></div>`).join('');
+ $('taskList').innerHTML=html||'<div class="empty">Belum ada tugas. Kamu bisa menambahkannya di atas!</div>';
+ $('homeTasks').innerHTML=tasks.length?tasks.slice(0,3).map(t=>`<div class="item"><div class="item-main"><strong>${escapeHTML(t.name)}</strong><small>${t.done?'Sudah selesai':'Belum selesai'}</small></div></div>`).join(''):'<div class="empty">Belum ada tugas. Yuk, tambahkan kegiatanmu!</div>';
+}
+function toggleTask(i){tasks[i].done=!tasks[i].done;save();renderTasks()}
+function deleteTask(i){tasks.splice(i,1);save();renderAll()}
+$('taskForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ tasks.push({name:$('taskName').value,subject:$('taskSubject').value,date:$('taskDate').value,done:false});
+ e.target.reset();save();renderAll();
+});
+function renderNotes(){
+ $('noteCount').textContent=notes.length;
+ $('noteList').innerHTML=notes.map((n,i)=>`<div class="note-card"><h3>📌 ${escapeHTML(n.title)}</h3><p>${escapeHTML(n.content)}</p><button class="delete" onclick="deleteNote(${i})">Hapus catatan</button></div>`).join('')||'<div class="empty">Belum ada catatan.</div>';
+}
+$('noteForm').addEventListener('submit',e=>{
+ e.preventDefault();notes.unshift({title:$('noteTitle').value,content:$('noteContent').value});
+ e.target.reset();save();renderAll();
+});
+function deleteNote(i){notes.splice(i,1);save();renderAll()}
+
+$('examForm').addEventListener('submit',e=>{
+ e.preventDefault();exams.push({name:$('examName').value,date:$('examDate').value});
+ e.target.reset();save();renderAll();
+});
+function renderExams(){
+ exams.sort((a,b)=>a.date.localeCompare(b.date));
+ $('examList').innerHTML=exams.map((x,i)=>`<div class="exam-card"><div><strong>${escapeHTML(x.name)}</strong><small>📅 ${formatDate(x.date)}</small></div><span class="badge">${daysLeft(x.date)}</span><button class="delete" onclick="deleteExam(${i})">×</button></div>`).join('')||'<div class="empty">Belum ada pengingat ujian.</div>';
+}
+function deleteExam(i){exams.splice(i,1);save();renderAll()}
+
+$('scheduleForm').addEventListener('submit',e=>{
+ e.preventDefault();schedules.push({day:$('scheduleDay').value,time:$('scheduleTime').value,subject:$('scheduleSubject').value});
+ e.target.reset();save();renderAll();
+});
+function renderSchedules(){
+ const days=['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+ $('scheduleList').innerHTML=`<div class="week-grid">${days.map(day=>`<div class="day"><strong>${day}</strong>${schedules.filter(s=>s.day===day).sort((a,b)=>a.time.localeCompare(b.time)).map((s)=>`<span>${escapeHTML(s.time)}<br><b>${escapeHTML(s.subject)}</b></span>`).join('')||'<small>-</small>'}</div>`).join('')}</div>`;
+}
+function renderAll(){renderTasks();renderNotes();renderExams();renderSchedules()}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function formatDate(d){return new Date(d+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})}
+function daysLeft(d){
+ const n=Math.ceil((new Date(d+'T00:00:00')-new Date(new Date().toDateString()))/86400000);
+ return n<0?'Sudah lewat':n===0?'Hari ini':n+' hari lagi';
+}
+renderAll();
+</script>
+</body>
+</html>
